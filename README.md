@@ -43,3 +43,27 @@
 ### Micro-Examples (3–5 lines)
 * **51 lookup:** A feeder sees $3\times$ pickup on a **51** relay; it waits a coordinated time delay to let a lateral fuse/breaker clear before tripping.
 * **87 check:** Balanced $1.0\text{ pu}$ through-current enters HV and leaves LV with matched CT scaling $\rightarrow I_{\text{diff}} \approx 0 \rightarrow$ no trip; internal turn-to-turn fault $\rightarrow I_{\text{diff}} > \text{pickup} \rightarrow$ trip.
+
+
+
+
+## Section 1: `[DEV-ANSI-EX]`
+
+### Example 1 — Answering an ANSI 51 Question
+* **Prompt:** *In power system protection, what specific function does a device designated as ANSI 51 perform?*
+* **Solution:**
+  1. Identify **51** as a **timed overcurrent relay** (inverse/time-delayed overcurrent).
+  2. State its role: trips after a current-dependent (or preset) time delay when current exceeds pickup, enabling time-graded coordination with adjacent devices.
+  3. Note typical pairing: **50/51** on transformers, transmission lines, distribution feeders, and IEEE 1547 interconnections.
+* **Sanity check:** If the question asks for *zero-delay* high-current tripping, cite **50** (instantaneous), not **51**.
+
+### Example 2 — Answering a Transformer ANSI 87 Question
+* **Prompt:** *A protective relay has a label that says it is an 87 relay for a transformer. Explain what the relay does and how it detects faults.*
+* **Solution:**
+  1. **What it does:** Acts as zone-differential protection for the transformer, isolating internal faults quickly while staying secure for external faults.
+  2. **How it detects faults:** Sums/compares currents entering and leaving the protected boundary via CTs on each winding.
+  3. **Decision rule:** Healthy/external fault $\Rightarrow$ net differential current $\approx 0$ (no trip); internal fault $\Rightarrow$ significant net differential current $\Rightarrow$ trip command to **52** breakers.
+  4. **Practical setup note:** Must account for CT ratios, winding connections/phase shifts, and CT polarity (plus restraint/blocking features if covered in your lab/textbook).
+
+### Source Conflicts & Gaps Flagged
+* **Missing in `Week 10W.pdf`:** Device **21** is referenced under transmission lines without a row in the device-number list; **87** transformer details in the lecture slides are high-level (no slope/percentage-differential formulas or harmonic-restraint math).
