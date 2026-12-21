@@ -438,4 +438,36 @@ Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, 
 * **Resistance cell `B15` stays in `Ω/mi`:** Do *not* convert `0.059 Ω/mi` to `Ω/km` before typing it in—cell `B28` already divides by `1609.3 / 1000`.
 * **Cell `B24` label typo:** The sheet prints `mF/kM` (millifarads) instead of `µF/km` (microfarads), though `B26` properly multiplies by `0.000001`.
 
+**Anchor:** `[FUSE-TCC-T]` | **Scope:** Selecting T-curve expulsion fuses using log-log time-current curves (TCC), cycle-to-time conversions, load margin, miscoordination/oversizing risks, and exam gotchas.
+
+<img width="570" height="1073" alt="image" src="https://github.com/user-attachments/assets/3f3eccb2-e1fb-4261-8ee7-14fda94d412f" />
+
+
+### Key Thresholds & Readings (from the Problem)
+* **Max load current:** `~35 A`
+* **Max fault current:** `~900 A`
+* **Max clearing time:** `12 cycles` → at **60 Hz**, $12 / 60 = \mathbf{0.20\text{ s}}$ *(at 50 Hz, $0.24\text{ s}$)*.
+
+### Part (a) — Best Fuse Rating & Clearing Time at 900 A
+* **Selected fuse:** **40T** (green curve).
+  * **Why not 20T?** It is below the `35 A` continuous load current and would blow/overheat under normal operation.
+  * **Why 40T?** It clears `900 A` right around the `12-cycle` (`0.20 s`) limit—pixel-reading the log-log curve gives **~0.20–0.21 s** (roughly **12 cycles** at 60 Hz).
+
+### Part (b) — Additional Load Before Risk of Blowing
+* **Simple rating-difference answer:** `40 A - 35 A` = **~5 A** of additional load before exceeding the nominal `40 A` fuse rating.
+* **Why that's only a rough ceiling (real-world nuance):**
+  * Fuses do **not** blow instantaneously at `40.1 A`—they follow an inverse time-current curve (at slightly above rating, clearing takes tens to hundreds of seconds; near the asymptotic left edge of the curve, it may not melt at all).
+  * In practice, utilities apply **continuous-load / loading limits** (e.g., 80%–100% depending on standard, ambient temperature, enclosure/canopy conditions, and cold-load pickup) so thermal fatigue doesn't cause nuisance blowing.
+
+### Part (c) — Next Largest Size (100T) Clearing Time at 900 A
+* **Next size up:** **100T** (red curve).
+* **Clearing time at 900 A:** **~1.3–1.5 s** (roughly **80–90 cycles** at 60 Hz)—more than **6–7× slower** than the `0.20 s` (`12-cycle`) requirement.
+
+### Extra Things to Consider on Fuse-Curve Exam Questions
+* **Log-log interpolation:** Both axes are logarithmic, so read visually along grid subdivisions rather than linear midpoints.
+* **Total clearing vs. minimum melt:** T-curve total-clearing plots give the upper bound for fault interruption; coordination studies also check **minimum melt** curves (and upstream/downstream **fuse-to-fuse** or **recloser-fuse** margins).
+* **Cold-load pickup & inrush:** Transformer energization inrush and HVAC/motor restarts after an outage can briefly exceed `35 A` without being a fault.
+* **Single-phasing risk:** Distribution cutouts are single-phase—if one phase blows on a 3-phase load, the remaining two phases can stay energized and damage motors.
+* **Oversizing consequences (Part c):** Replacing `40T` with `100T` loses fault-clearing speed, increasing arc-flash energy, conductor/transformer thermal stress, and risk of **upstream breaker/recloser tripping** (losing coordination).
+
 
