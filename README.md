@@ -348,4 +348,34 @@ $$Z_B = \frac{V_B^2}{S_B}$$
   * **Unit trap:** Do not compare `MW` directly to `MWh`—always check the time window (`h`) and conversion factor (`1 MWh = 3.6 GJ`).
 * **Micro-example:** A `50 MW / 200 MWh` battery can output `50 MW` for up to `4 h` (`200 / 50 = 4`), or `25 MW` for `8 h` (ignoring losses/reserves).
 
+**Anchor:** `[FUEL-COST-EM]` | **Scope:** Comparing delivered heating cost (`$/GJ`, `$/kWh`) and GHG emissions (`kg CO2e/GJ`, `g CO2e/kWh`) across fuels with different efficiencies (`1 kWh = 0.0036 GJ`, `1 GJ = 277.78 kWh`).
+
+### Part 1: Cost Comparison (Given Problem)
+* **Given:** Electricity at `$0.15/kWh` (`η = 100%`) vs. Natural Gas at `$8/GJ` (`η = 90%`).
+* **Formula (cost per unit of *delivered* heat):**
+  $$\text{Cost}_{\text{delivered}} = \frac{\text{Fuel Price}}{\eta}$$
+* **Convert both to `$/GJ` delivered:** * **Electricity:** $$\frac{\$0.15/\text{kWh}}{0.0036\text{ GJ/kWh}} \div 1.00 = \mathbf{\$41.67/\text{GJ}}$$ * **Natural Gas:** $$\frac{\$8.00/\text{GJ}}{0.90} = \mathbf{\$8.89/\text{GJ}}$$ * **Convert both to `$/kWh` delivered (alternate check):**
+  * **Electricity:** $\$0.1500 / 1.00 = \mathbf{\$0.1500/\text{kWh}}$
+  * **Natural Gas:** $\dfrac{\$8.00}{277.78\text{ kWh}} \div 0.90 = \mathbf{\$0.0320/\text{kWh}}$
+* **Result:** **Natural gas is cheaper** by **$\$32.78/\text{GJ}$** (or **$\$0.1180/\text{kWh}$**)—electricity costs **$4.69\times$** as much per unit of delivered heat.
+
+### Part 2: Emissions Comparison (Using Given Emission Factors)
+<img width="553" height="78" alt="image" src="https://github.com/user-attachments/assets/2f09bf8c-03ce-4663-b570-4a72de6b36a1" />
+
+* **Formula (emissions per unit of *delivered* heat):**
+  $$\text{Emissions}_{\text{delivered}} = \frac{\text{Emission Factor (fuel input)}}{\eta}$$
+* **Unit conversion (if given in different units):**
+  * From `g CO2e/kWh` to `kg CO2e/GJ`:
+    $$\text{kg CO}_2\text{e}/\text{GJ} = \frac{\text{g CO}_2\text{e}/\text{kWh}}{1000} \times 277.78 = \text{g CO}_2\text{e}/\text{kWh} \times 0.2778$$
+* **Illustrative Example** *(plug in the exact emission factors given on your exam)*:
+  * Assume **Natural Gas** $= 50\text{ kg CO}_2\text{e}/\text{GJ}$ (`η = 90%`) and **Electricity** $= 10\text{ g CO}_2\text{e}/\text{kWh}$ (`η = 100%`, hydro-heavy grid):
+  * **Natural Gas (delivered):** $\dfrac{50}{0.90} = \mathbf{55.56\text{ kg CO}_2\text{e}/\text{GJ}}$ (`200.0 g CO2e/kWh`)
+  * **Electricity (delivered):** $\dfrac{10 \times 0.2778}{1.00} = \mathbf{2.78\text{ kg CO}_2\text{e}/\text{GJ}}$ (`10.0 g CO2e/kWh`)
+  * **Difference:** Natural gas emits **$52.78\text{ kg CO}_2\text{e}/\text{GJ}$** (**$190.0\text{ g CO}_2\text{e}/\text{kWh}$**) more than electricity.
+
+### Gotchas
+* **Always divide by efficiency ($\eta$)**—never multiply! Lower efficiency means you need *more* fuel input to get `1 GJ` of delivered heat, raising both cost and emissions.
+* **Match units before subtracting:** Convert both fuels to `$/GJ` (or both to `$/kWh`), and both to `kg CO2e/GJ` (or both to `g CO2e/kWh`).
+* **Heat pumps:** If the exam gives a heat pump instead of resistance heat, plug its **COP** (e.g., `COP = 3.0` $\rightarrow$ $\eta = 3.0$) into the denominator.
+
 
