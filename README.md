@@ -528,6 +528,53 @@ A substation with 2 tranfomers that are 63 to 12kv rating, 2 incoming lines at 6
 * **Keep the 4-breaker ring, add proper isolation:** Always put **disconnect switches (`89`)** on *both sides* of every breaker (`52`) so a breaker can be safely taken out for maintenance while keeping the rest of the ring closed and carrying load.
 * **LV-side match:** On the `12 kV` single bus, adding a **normally-closed bus-tie breaker (`52`)** splits it into two bus sections (`FDR1` on one side, `FDR2/3` on the other) so a single 12 kV bus fault doesn't drop all three feeders either.
 
+## Extras
 
+**Anchor:** `[EXTRAS-PACK]` | **Scope:** High-yield supplementary reference entries (protection relays, telemetry/SCADA, IEEE 1547 interconnection, transformer vector groups/grounding, SIL & reactive balance, symmetrical components, and economic dispatch/decarbonization) formatted for `Ctrl+F` lookup.
+
+### ANSI/IEEE Relay Device Numbers & Protection Philosophy (`Ctrl+F` by `relay`, `50/51`, `87`, `50BF`)
+* **Common device codes:**
+  * `25` — Synchronism check (verifies voltage, frequency, and phase angle before closing a tie/breaker)
+  * `27` / `59` — Undervoltage / Overvoltage
+  * `32` — Directional power (reverse-power flow detection)
+  * `47` — Reverse phase sequence (phase-rotation check)
+  * `50` / `51` — Instantaneous / Inverse-time overcurrent
+  * `50BF` — Breaker failure (trips upstream/adjacent breakers if a `52` fails to interrupt)
+  * `81` — Over/under frequency
+  * `87` — Differential protection (current-balance zone; "gold standard" for generators, transformers, and buses)
+* **Primary vs. backup:** Primary protection clears faults fast and selectively; backup (local or remote) operates if primary fails or loses DC/CT supply.
+* **Zone overlap & CT saturation:** Differential zones overlap at breakers (CTs on opposite sides) to eliminate blind spots. Heavy fault DC offsets can saturate CTs, delaying or blinding overcurrent elements.
+
+### Substation Telemetry, Time-Sync & SCADA Basics (`Ctrl+F` by `IRIG-B`, `DNP3`, `synchrophasor`)
+* **Time synchronization:** `IRIG-B` / GPS timecodes align event logs (millisecond resolution) and synchrophasors across substations for accurate fault location and post-mortem analysis.
+* **IED / relay diagnostics:** Modern relays (e.g., SEL-751 class) log analog quantities (`V`, `I`, `P`, `Q`), alarms, fault waveform captures (COMTRADE), and circuit-breaker wear/operations counters.
+* **Communications:** Serial (`RS-232`/`RS-485`) and Ethernet links using utility protocols such as `DNP3` (and vendor serial/proprietary interfaces).
+
+### Distributed Generation & IPP Interconnection (`Ctrl+F` by `IEEE 1547`, `anti-islanding`)
+* **Dual protection goals:** (1) Protect the IPP/DG unit from utility-side faults/abnormals, and (2) protect the utility grid and workers from IPP-induced voltage/frequency excursions or backfeed.
+* **Core functions (`IEEE 1547` context):** Over/under voltage (`27`/`59`), over/under frequency (`81`), overcurrent (`50`/`51`), synchronism check (`25`), directional power (`32`), reverse phase sequence (`47`), and anti-islanding controls.
+* **Ride-through vs. trip:** Modern DER settings balance brief voltage/frequency ride-through (supporting grid stability) against mandatory trip thresholds during sustained disturbances.
+
+### Transformer Vector Groups & Grounding Trade-Offs (`Ctrl+F` by `Dyn11`, `zero-sequence`, `NGR`)
+* **Phase shift & paralleling:** Vector groups like `Dyn11` introduce a `30°` phase shift between HV and LV windings; parallel transformers must have compatible phase shifts and voltage ratios to avoid circulating currents.
+* **Zero-sequence paths:** Delta windings trap zero-sequence currents (suppressing 3rd harmonics) without providing a ground-fault path; grounded-wye windings pass zero-sequence current if the neutral path exists.
+* **Neutral Grounding Resistors (NGR):** Limit single-line-to-ground fault current to a controlled range (balancing equipment thermal/mechanical stress against ground-fault overvoltages and relay sensitivity).
+
+### Surge Impedance Loading (SIL) & Reactive Power Balance (`Ctrl+F` by `SIL`, `Ferranti`, `Mvar`)
+* **Definition:** $Z_c = \sqrt{L/C}$ (lossless), $\text{SIL} = V_{LL}^2 / Z_c$.
+* **Operating regimes:**
+  * **Below SIL:** Line generates net reactive power (`Q_C > Q_L`); light loads can cause **Ferranti voltage rise** at the receiving end.
+  * **Above SIL:** Line absorbs net reactive power (`Q_L > Q_C`), increasing voltage drop and requiring shunt capacitors or synchronous condensers.
+  * **At SIL:** Natural reactive balance along a lossless line.
+
+### Symmetrical Components Cheat Sheet (`Ctrl+F` by `sequence`, `LG`, `LLG`, `LLL`)
+* **Sequence networks:** Positive (`+`), negative (`-`), and zero (`0`) sequences decouple balanced 3-phase networks for unbalanced fault analysis.
+* **Fault severity intuition:** Bolted 3-phase (`LLL`) often sets maximum *current* for breaker interrupting ratings on strong systems, whereas `LG` can exceed `LLL` if source zero-sequence impedance is very low (solidly grounded).
+* **Transformer blocking:** Unbonded/isolated Y-Y banks block zero-sequence transfer; grounding and delta paths dictate whether `0`-sequence current flows into a fault.
+
+### Economic Dispatch, Tariffs & Decarbonization Trade-Offs (`Ctrl+F` by `demand charge`, `carbon`, `hybrid`)
+* **Bill components:** Energy charge (`$/kWh` or `$/GJ`), demand/capacity charge (`$/kW` peak window), and optional carbon pricing (`$/tCO2e`).
+* **Cost vs. emissions divergence:** When electricity is clean (e.g., 100% renewable) but expensive relative to gas, pure cost minimization can pick 100% gas while emissions minimization picks electric/heat-pump operation.
+* **Hybrid check:** Always compare **delivered** cost and **delivered** emissions (`input / η` or `input / COP`) at the actual outdoor temperature before concluding which source wins.
 
 
