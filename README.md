@@ -227,4 +227,26 @@ $$Z_B = \frac{V_B^2}{S_B}$$
 * **Actual vs. rated load power:** Under constant impedance, the slight voltage drop reduces actual delivered power to $P_1 \approx 0.93\text{ MW}$ and $P_2 \approx 1.27\text{ MW}$ (because $P \propto V^2$).
 
 
+**Anchor:** `[PU-CORE]` | **Scope:** What per-unit (pu) is, how base conversion works, transformer/3-phase rules, and quick lookup math.
+
+* **Core idea:** Per-unit normalizes physical quantities ($V$, $I$, $Z$, $S$, $P$, $Q$) by dividing by chosen base values so voltages, currents, and powers are dimensionless ratios relative to operating/rating baselines:
+  $$\text{Quantity}_{\text{pu}} = \frac{\text{Quantity}_{\text{actual}}}{\text{Base Value}}$$
+* **Why engineers use it:**
+  * Eliminates $\sqrt{3}$ / $3$ mismatches in balanced 3-phase calculations when bases are chosen consistently.
+  * Makes ideal/nominal transformers effectively "disappear" in single-line diagrams once voltage zones are matched to turns ratios.
+  * Makes equipment ratings easier to sanity-check (e.g., $V \approx 1.0\text{ pu}$, transformer $X \approx 0.05\text{–}0.15\text{ pu}$).
+* **Base selection (independent vs. derived):**
+  * Choose **two** independent bases for the system: system-wide $S_{\text{base},3\phi}$ (e.g., $100\text{ MVA}$) and a reference $V_{\text{base},LL}$ (e.g., $230\text{ kV}$).
+  * Propagate $V_{\text{base}}$ across transformers using nameplate voltage ratios ($V_{\text{base},2} = V_{\text{base},1} \cdot \frac{V_{\text{rated},2}}{V_{\text{rated},1}}$).
+  * Derive $Z_{\text{base}}$ and $I_{\text{base}}$:
+    $$Z_{\text{base}} = \frac{V_{\text{base},LL}^2}{S_{\text{base},3\phi}}, \qquad I_{\text{base}} = \frac{S_{\text{base},3\phi}}{\sqrt{3}\,V_{\text{base},LL}}$$
+* **Change-of-base formula (transformers / given $Z_{\text{pu}}$):**
+  $$Z_{\text{pu,new}} = Z_{\text{pu,old}} \left(\frac{V_{\text{base,old}}}{V_{\text{base,new}}}\right)^2 \left(\frac{S_{\text{base,new}}}{S_{\text{base,old}}}\right)$$
+* **Gotchas:**
+  * Never mix per-phase $S_{\text{base},1\phi}$ with $V_{\text{base},LL}$ in $Z_{\text{base}} = V_{\text{base},LL}^2 / S_{\text{base},3\phi}$.
+  * Keep angles unchanged during base scaling (magnitude-only ratio).
+  * Shunt/load impedances follow the same $Z_{\text{pu}} = Z_{\Omega}/Z_{\text{base}}$ rule; for a purely resistive load at nominal voltage, $R_{\text{pu}} \approx S_{\text{base},3\phi}/P_{\text{load}}$.
+* **Micro-example:** With $S_{\text{base}} = 100\text{ MVA}$ and $V_{\text{base}} = 230\text{ kV}$, $Z_{\text{base}} = 230^2/100 = 529\ \Omega$; a $52.9\ \Omega$ line is $0.10\text{ pu}$.
+
+
 
