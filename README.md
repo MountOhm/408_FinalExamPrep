@@ -176,4 +176,55 @@
 * **Plain-English intuition:** Think of real power ($P$) as drinking the coffee (actually used up), while reactive power ($Q$) is the sloshing foam in the mug that bounces back each cycle without leaving the cup. For example, a motor takes $P$ to spin the shaft and borrows $Q$ to build its magnetic field, then hands that magnetic energy back—still making the wire carry more total current.
 
 
+## Section 4: `[PU-SOLVE-EX]` Per-Unit Circuit & Load Voltage Calculation
+<img width="610" height="253" alt="image" src="https://github.com/user-attachments/assets/b8340dc9-c1c8-4bee-9b39-dfd169039833" />
+
+**Anchor:** `[PU-SOLVE-EX]` | **Scope:** Step-by-step per-unit conversion with an ideal transformer, parallel resistive feeders, and solving load voltages ($S_B = 100\text{ MVA}$).
+
+### Step 1: Set Voltage Zones & Base Impedances
+Because the transformer is ideal ($X_L = 0\%$, ratio $230\text{–}12\text{ kV}$), it disappears in per-unit and splits the circuit into two voltage zones sharing $S_B = 100\text{ MVA}$:
+$$Z_B = \frac{V_B^2}{S_B}$$
+
+* **Zone 1 (HV Source Side, $V_{B1} = 230\text{ kV}$):**
+  $$Z_{B1} = \frac{230^2}{100} = 529.00\ \Omega, \qquad I_{B1} = \frac{100\times 10^6}{\sqrt{3}(230\times 10^3)} = 251.02\text{ A}$$
+* **Zone 2 (LV Feeder Side, $V_{B2} = 12\text{ kV}$):**
+  $$Z_{B2} = \frac{12^2}{100} = 1.44\ \Omega, \qquad I_{B2} = \frac{100\times 10^6}{\sqrt{3}(12\times 10^3)} = 4811.25\text{ A}$$
+
+### Step 2: Convert All Components to Per-Unit ($Z_{\text{pu}} = Z_{\Omega} / Z_B$)
+* **Source:** $V_S = \dfrac{230\angle 0^\circ\text{ kV}}{230\text{ kV}} = \mathbf{1.0\angle 0^\circ\text{ pu}}$
+* **HV Line:** $Z_{\text{HV,pu}} = \dfrac{5 + j18}{529} = \mathbf{0.00945 + j0.03403\text{ pu}}$
+* **Ideal Transformer ($4\text{ MVA}$):** Leakage reactance $= 0\% \implies$ direct wire (ignore the $4\text{ MVA}$ rating when converting $0\ \Omega$).
+* **Each LV Feeder ($\times 2$):** $Z_{f,\text{pu}} = \dfrac{5 + j7}{1.44} = \mathbf{3.4722 + j4.8611\text{ pu}}$
+* **Purely Resistive Loads (Constant-Impedance Model at $1.0\text{ pu}$ nominal):**
+  $$R_{\text{pu}} = \frac{\vert{}V_{\text{nom,pu}}\vert{}^2}{P_{\text{pu}}} = \frac{S_B}{P_{\text{load}}}$$
+  * **Load 1 ($1.0\text{ MW}$):** $P_{1,\text{pu}} = 0.010\text{ pu} \implies R_{1,\text{pu}} = \dfrac{100}{1.0} = \mathbf{100.00\text{ pu}}$ ($144.00\ \Omega$)
+  * **Load 2 ($1.4\text{ MW}$):** $P_{2,\text{pu}} = 0.014\text{ pu} \implies R_{2,\text{pu}} = \dfrac{100}{1.4} = \mathbf{71.43\text{ pu}}$ ($102.86\ \Omega$)
+
+### Part (a): Per-Unit Circuit Diagram
+```text
+(1.0 ∠ 0° pu) ---[ 0.00945 + j0.03403 pu ]---+---[ 3.4722 + j4.8611 pu ]---[ 100.00 pu (1 MW) ]---+
+                                             |                                                      |
+                                             +---[ 3.4722 + j4.8611 pu ]---[ 71.43 pu (1.4 MW) ]----+--- (ref)
+```
+
+### Part (b): Calculate Load Voltages (Constant-Impedance Method)
+1. **Branch impedances:**
+   * $Z_{b1} = Z_{f,\text{pu}} + R_{1,\text{pu}} = 103.4722 + j4.8611\text{ pu}$
+   * $Z_{b2} = Z_{f,\text{pu}} + R_{2,\text{pu}} = 74.9008 + j4.8611\text{ pu}$
+2. **Parallel combination & total impedance:**
+   $$Z_{\text{par}} = \frac{Z_{b1} Z_{b2}}{Z_{b1} + Z_{b2}}, \qquad Z_{\text{tot}} = Z_{\text{HV,pu}} + Z_{\text{par}} = 43.4620 + j2.5268\text{ pu}$$
+3. **Total current & LV bus voltage:**
+   $$I_{\text{tot}} = \frac{1.0\angle 0^\circ}{Z_{\text{tot}}} = 0.0230\angle -3.33^\circ\text{ pu}$$
+   $$V_{\text{bus}} = V_S - I_{\text{tot}} Z_{\text{HV,pu}} = \mathbf{0.9997\angle -0.04^\circ\text{ pu}} \;\;(11.997\text{ kV}_{LL})$$
+4. **Voltage divider for each load:**
+   * **Load 1 ($1.0\text{ MW}$):**
+     $$V_{L1} = V_{\text{bus}} \frac{R_{1,\text{pu}}}{Z_{b1}} = \mathbf{0.9651\angle -2.73^\circ\text{ pu}} \implies \mathbf{11.58\text{ kV}_{LL}}$$
+   * **Load 2 ($1.4\text{ MW}$):**
+     $$V_{L2} = V_{\text{bus}} \frac{R_{2,\text{pu}}}{Z_{b2}} = \mathbf{0.9514\angle -3.76^\circ\text{ pu}} \implies \mathbf{11.42\text{ kV}_{LL}}$$
+
+### Gotchas
+* **Ideal transformer rating:** The `4 MVA` nameplate does *not* change your $S_B = 100\text{ MVA}$ base—it's only there to distract you or check overloading (total load here is $\approx 2.2\text{–}2.4\text{ MW} < 4\text{ MVA}$).
+* **Actual vs. rated load power:** Under constant impedance, the slight voltage drop reduces actual delivered power to $P_1 \approx 0.93\text{ MW}$ and $P_2 \approx 1.27\text{ MW}$ (because $P \propto V^2$).
+
+
 
