@@ -381,7 +381,9 @@ $$Z_B = \frac{V_B^2}{S_B}$$
 **Anchor:** `[GAS-VS-EV]` | **Scope:** Operating cost comparison (`$/100 km`) between a gasoline vehicle and an EV, plus energy-efficiency sanity check.
 
 * **Gasoline Car (`$1.70/L`, `7 L/100 km`):**
-  $$\text{Cost}_{\text{gas}} = 7\ \frac{\text{L}}{100\text{ km}} \times \$1.70/\text{L} = \mathbf{\$11.90/100\text{ km}}$$
-* **Electric Vehicle (`175 W·h/km`, `$0.14/kWh`):** * Convert consumption to `kWh/100 km`: $$175\ \frac{\text{W}\cdot\text{h}}{\text{km}} \times \frac{100\text{ km}}{100\text{ km}} \times \frac{1\text{ kWh}}{1000\text{ W}\cdot\text{h}} = 17.5\ \text{kWh}/100\text{ km}$$ * Operating cost: $$\text{Cost}_{\text{EV}} = 17.5\ \frac{\text{kWh}}{100\text{ km}} \times \$0.14/\text{kWh} = \mathbf{\$2.45/100\text{ km}}$$ * **Comparison:** The **EV is cheaper by $\$9.45/100\text{ km}$**—the gasoline car costs **$4.86\times$** as much per `100 km`. * **Gotcha (extra given info):** The `33 MJ/L` and `25\%` efficiency are **not needed** to find `$/100 km` because fuel consumption (`7 L/100 km`) and EV consumption (`175 Wh/km`) are already given directly. (Sanity check: `7 L × 33 MJ/L × 0.25 = 57.75 MJ = 16.04 kWh/100 km` of useful mechanical energy, right in line with the EV's `17.5 kWh/100 km`.)
+  * Cost = `7 L/100 km × $1.70/L` = **$11.90/100 km**
+* **Electric Vehicle (`175 Wh/km`, `$0.14/kWh`):**
+  * Consumption = `(175 Wh/km × 100 km) / 1000` = **17.5 kWh/100 km**
+  * Cost = `17.5 kWh/100 km × $0.14/kWh` = **$2.45/100 km** * **Comparison:** The **EV is cheaper by $9.45/100 km**—the gasoline car costs **4.86×** as much per `100 km`. * **Gotcha (extra given info):** The `33 MJ/L` and `25\%` efficiency are **not needed** to find `$/100 km` because fuel consumption (`7 L/100 km`) and EV consumption (`175 Wh/km`) are already given directly. (Sanity check: `7 L × 33 MJ/L × 0.25 = 57.75 MJ = 16.04 kWh/100 km` of useful mechanical energy, right in line with the EV's `17.5 kWh/100 km`.)
 
 
