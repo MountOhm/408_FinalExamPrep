@@ -505,4 +505,29 @@ Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, 
 * **Always divide by efficiency (`η` or `COP`)** for delivered cost and delivered emissions.
 * **No total annual load given:** Because no `GJ/year` or heating degree-days are provided, report emissions normalized per unit of delivered heat (**`kg CO2e/GJ`**).
 
+A substation with 2 tranfomers that are 63 to 12kv rating, 2 incoming lines at 63kv arranged in a ring bus and 3 ougoing feeders from a single line bus.
+<img width="1169" height="486" alt="image" src="https://github.com/user-attachments/assets/1fdf3434-6b6a-466a-a9cc-78d976c8e7f1" />
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/378430e9-3623-46c3-a4d5-1f4da61275f6" />
+
+**Anchor:** `[RING-BUS-REARRANGE]` | **Scope:** Rearranging a 4-breaker ring bus (`L1`, `L2`, `T1`, `T2`) so that a single stuck/failed breaker between the two transformers does **not** trip both `T1` and `T2` simultaneously.
+
+### Why the Original Ring Drops Both Transformers
+* In the original drawing, the elements are ordered **adjacent by type**:
+  `L1` — `[52]` — `T1` — **`[52]`** — `T2` — `[52]` — `L2` — `[52]` — *(back to `L1`)*
+* Because `T1` and `T2` share the **same breaker** right between them, if that breaker fails (breaker failure / stuck breaker protection, `50BF`) or there is a fault in that breaker zone, **both adjacent elements must trip to clear it**—wiping out **both `T1` and `T2`** and blacking out the entire 12 kV substation.
+
+### The Best Fix (Zero Extra Breakers): Alternate Sources & Loads Around the Ring
+* **Swap the order** so the two incoming lines (`L1`, `L2`) and two transformers (`T1`, `T2`) **alternate around the ring**:
+  `L1` — `[52]` — `T1` — `[52]` — `L2` — `[52]` — `T2` — `[52]` — *(back to `L1`)*
+* **What happens now if ANY single breaker fails or trips?**
+  * You still lose at most **two adjacent elements**—but now those two elements are always **1 incoming line + 1 transformer** (e.g., `L1 + T1`, or `L2 + T2`).
+  * The other pair (**`L2` feeding `T2`**, or **`L1` feeding `T1`**) stays **completely energized**, keeping the 12 kV bus and feeders alive (`N-1` survivability).
+
+### Other Adjustments (If You Add Breakers or Bus Hardware)
+* **Upgrade to Breaker-and-a-Half (`6` breakers for `4` elements):** Place each line/transformer pair on a 3-breaker bay between two main buses (`Bus A` and `Bus B`). A fault on any bus or breaker never drops both transformers.
+* **Keep the 4-breaker ring, add proper isolation:** Always put **disconnect switches (`89`)** on *both sides* of every breaker (`52`) so a breaker can be safely taken out for maintenance while keeping the rest of the ring closed and carrying load.
+* **LV-side match:** On the `12 kV` single bus, adding a **normally-closed bus-tie breaker (`52`)** splits it into two bus sections (`FDR1` on one side, `FDR2/3` on the other) so a single 12 kV bus fault doesn't drop all three feeders either.
+
+
+
 
