@@ -168,5 +168,11 @@
 * **Inductive load MC:** Current lags voltage, $P > 0$ (if RL), and $Q > 0$ (load convention); adding a shunt capacitor cancels part of $Q$ and raises PF toward $1$.
 * **Shunt cap bank:** At $V_{LL} = 500\text{ kV}$ with $I_L = 1.0\text{ kA}$ balanced, $S_{3\phi} = \sqrt{3}(500)(1.0) \approx 866\text{ MVA}$.
 
+### Real Power ($P$) vs. Reactive Power ($Q$) & Apparent Power ($S$) (`Ctrl+F` by `J/s`, `net energy`)
+* **Instantaneous power:** $p(t) = v(t)i(t) = P[1 - \cos(2\omega t)] - Q\sin(2\omega t)$ (where $P = VI\cos\theta$, $Q = VI\sin\theta$).
+* **Why $P$ (W, J/s) does net work:** Its average over one full AC cycle is non-zero ($\langle P \rangle = P$)—representing unidirectional energy converted into heat, mechanical work, or radiation.
+* **Why $Q$ (var, J/s-equivalent) does zero net work:** Its average over one full AC cycle is zero ($\langle Q\sin(2\omega t) \rangle = 0$); energy simply oscillates back and forth between the source and electric/magnetic fields (charging $C$ / magnetizing $L$, then returning it).
+* **Why $Q$ still matters:** Even with zero net energy transfer, reactive current increases $|I|$, causing real $I^2 R$ line losses, voltage drops, and consuming thermal/current capacity ($|S| = \sqrt{P^2 + Q^2}$).
+
 
 
