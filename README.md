@@ -400,6 +400,7 @@ $$Z_B = \frac{V_B^2}{S_B}$$
 * **Simple analogy:** **Watts** are drinking the coffee (energy actually consumed); **vars** are the liquid sloshing back and forth in the mug (energy borrowed and returned every cycle without leaving the cup).
 
 **Anchor:** `[LINE-RLC-SHEET]` | **Scope:** Solving a 3-phase transmission line problem (`230 kV`, Falcon conductor, `100 mi`) using the **`Line RLC Calculations`** tab of `Line Characteristic Calculations (2).xlsx`, with exact cell inputs and outputs.
+<img width="572" height="186" alt="image" src="https://github.com/user-attachments/assets/9becb0a2-a7d2-4931-a7b3-e1af45ef0e9c" />
 
 ### Step 1: Convert Inputs & Enter in Yellow Cells (`Line RLC Calculations` tab)
 Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, `1 in = 2.54 cm`):
