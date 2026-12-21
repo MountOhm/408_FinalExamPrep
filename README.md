@@ -173,6 +173,7 @@
 * **Why $P$ (W, J/s) does net work:** Its average over one full AC cycle is non-zero ($\langle P \rangle = P$)—representing unidirectional energy converted into heat, mechanical work, or radiation.
 * **Why $Q$ (var, J/s-equivalent) does zero net work:** Its average over one full AC cycle is zero ($\langle Q\sin(2\omega t) \rangle = 0$); energy simply oscillates back and forth between the source and electric/magnetic fields (charging $C$ / magnetizing $L$, then returning it).
 * **Why $Q$ still matters:** Even with zero net energy transfer, reactive current increases $|I|$, causing real $I^2 R$ line losses, voltage drops, and consuming thermal/current capacity ($|S| = \sqrt{P^2 + Q^2}$).
+* **Plain-English intuition:** Think of real power ($P$) as drinking the coffee (actually used up), while reactive power ($Q$) is the sloshing foam in the mug that bounces back each cycle without leaving the cup. For example, a motor takes $P$ to spin the shaft and borrows $Q$ to build its magnetic field, then hands that magnetic energy back—still making the wire carry more total current.
 
 
 
