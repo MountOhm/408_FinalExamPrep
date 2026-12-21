@@ -474,6 +474,7 @@ Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, 
 **Anchor:** `[HP-VS-GAS-HYBRID]` | **Scope:** Heat pump vs. natural gas furnace switchover temperature (break-even COP), delivered heating cost, and CO2e emissions comparison.
 
 <img width="671" height="494" alt="image" src="https://github.com/user-attachments/assets/b463202c-1f5c-42f4-b542-776ee338a733" />
+<img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/3b3d8116-e9f5-4911-bfe8-ca8ddd75fb2e" />
 
 
 ### Part (a) — Cost-Minimizing Switchover Temperature
