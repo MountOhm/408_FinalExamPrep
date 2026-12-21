@@ -440,7 +440,8 @@ Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, 
 
 **Anchor:** `[FUSE-TCC-T]` | **Scope:** Selecting T-curve expulsion fuses using log-log time-current curves (TCC), cycle-to-time conversions, load margin, miscoordination/oversizing risks, and exam gotchas.
 
-<img width="570" height="1073" alt="image" src="https://github.com/user-attachments/assets/3f3eccb2-e1fb-4261-8ee7-14fda94d412f" />
+<img width="791" height="1239" alt="image" src="https://github.com/user-attachments/assets/8de9181a-f1ef-4187-bf9f-06e12e3be504" />
+
 
 
 ### Key Thresholds & Readings (from the Problem)
