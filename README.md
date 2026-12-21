@@ -119,5 +119,54 @@
 * **Prompt:** *In a 3-phase AC system, how is an ideal shunt capacitor categorized with respect to reactive power (vars)?*
 * **Answer:** It is a **reactive power source (supplier/generator)**—it supplies lagging vars to (or equivalently absorbs negative vars from) the system, draws current leading voltage by $90^\circ$, and boosts bus voltage / power factor.
 
+## Section 3: `[VAR-SHUNT-CAP]` AC Load Types, Leading/Lagging & Shunt Capacitors
+
+**Anchor:** `[VAR-SHUNT-CAP]` | **Scope:** Fast lookup for inductive, capacitive, and resistive load behavior, leading/lagging PF rules, reactive power (VAR) sign conventions, and shunt capacitor bank configurations (Y vs. $\Delta$, shunt vs. series).  
+**Source grounding:** General power systems / IEEE convention (verify sign convention against your course slides—some texts use $Q_{\text{cap}} < 0$ from a *load* perspective, others say it *supplies* $+Q$ from a *generator* perspective).
+
+### Core Answer — Inductive Loads (`Ctrl+F` by `inductive load`, `lagging`)
+* **Behavior:** An inductive load **absorbs positive reactive power ($Q > 0$, vars)** and **consumes real power ($P > 0$, watts)** if it has resistance.
+* **Phase angle:** Current **lags** voltage by $\theta \in (0^\circ, 90^\circ]$ ($\text{PF} = \cos\theta$, **lagging**).
+* **System effect:** Draws lagging vars from the grid, tending to **lower** local bus voltage across line impedance.
+
+### Load Types & Phase Behavior Table
+
+| Load Type | Impedance $Z$ | $P$ (Active) | $Q$ (Load Conv.) | $I$ vs. $V$ | PF Label | Typical Examples |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Purely Resistive** | $R$ ($\theta = 0^\circ$) | $P > 0$ | $Q = 0$ | **In phase** ($0^\circ$) | Unity ($\text{PF} = 1$) | Heaters, incandescent lamps, resistive ovens |
+| **Inductive (RL)** | $R + jX_L$ ($0^\circ < \theta < 90^\circ$) | $P > 0$ | $Q > 0$ (absorbs) | $I$ **lags** $V$ | **Lagging** | Induction motors, transformers, solenoids |
+| **Purely Inductive** | $jX_L$ ($\theta = +90^\circ$) | $P = 0$ | $Q > 0$ (absorbs) | $I$ **lags** $V$ by $90^\circ$ | $0$ lagging | Shunt reactors, magnetizing branch (idealized) |
+| **Capacitive (RC)** | $R - jX_C$ ($-90^\circ < \theta < 0^\circ$) | $P > 0$ | $Q < 0$ (supplies) | $I$ **leads** $V$ | **Leading** | RC filters, some power electronics (rare as net load) |
+| **Purely Capacitive (Shunt Cap)** | $-jX_C$ ($\theta = -90^\circ$) | $P = 0$ | $Q < 0$ (supplies) | $I$ **leads** $V$ by $90^\circ$ | $0$ leading | Shunt capacitor banks, PF correction caps |
+
+### Leading vs. Lagging Decoder (`Ctrl+F` by `ELI the ICE`)
+* **Mnemonic:** **ELI** ($E$/$V$ leads $I$ in $L$ $\Rightarrow$ inductive = **lagging** current) and **ICE** ($I$ leads $E$/$V$ in $C$ $\Rightarrow$ capacitive = **leading** current).
+* **Power triangle:** $S = P + jQ = VI^*$, $|S| = \sqrt{P^2 + Q^2}$, $\text{PF} = \frac{P}{|S|} = \cos(\theta_V - \theta_I)$.
+  * **Lagging PF:** $\theta_I < \theta_V$ (current lags voltage) $\iff Q_{\text{load}} > 0$.
+  * **Leading PF:** $\theta_I > \theta_V$ (current leads voltage) $\iff Q_{\text{load}} < 0$.
+
+### Shunt Capacitor Configurations & Equations
+* **Categorization:** An ideal shunt capacitor is a **reactive power source (supplier/generator)** to the AC system (equivalently, **absorbs negative vars**, $Q < 0$, in load convention).
+* **Per-phase & 3-phase reactive power:**
+  $$Q_{1\phi} = \frac{V_{\text{cap}}^2}{X_C} = \omega C V_{\text{cap}}^2, \qquad Q_{3\phi} = 3\,Q_{1\phi}$$
+* **Wye (Y) vs. Delta ($\Delta$) bank** (same per-unit $C$ and line-to-line voltage $V_{LL}$):
+  * **$\Delta$-connected:** $V_{\text{cap}} = V_{LL} \implies Q_{3\phi,\Delta} = 3\,\omega C V_{LL}^2$
+  * **Y-connected:** $V_{\text{cap}} = \dfrac{V_{LL}}{\sqrt{3}} \implies Q_{3\phi,Y} = \omega C V_{LL}^2$
+  * **Ratio rule:** $Q_{3\phi,\Delta} = 3\,Q_{3\phi,Y}$ (same $C$ in $\Delta$ delivers **3× the vars** as Y; for equal $Q_{3\phi}$, need $C_Y = 3\,C_\Delta$).
+* **Shunt vs. Series comparison:**
+  * **Shunt capacitor:** Parallel to bus; supplies vars ($Q \propto V^2$) for PF correction and voltage support.
+  * **Shunt reactor:** Parallel to bus; absorbs vars ($+Q$) to limit overvoltage on light/long lines.
+  * **Series capacitor:** In line; cancels part of $X_L$ ($Q \propto I^2 X_C$) to raise transfer capacity.
+
+### Gotchas & Sign Conventions
+* **Double-negative trap:** "Absorbs negative vars" = "supplies positive vars" = "capacitor behavior."
+* **Sag penalty:** Shunt cap VAR output drops as $V^2$ during sags.
+* **Resonance/harmonics:** Shunt caps can resonate with system inductance and amplify harmonics.
+* **Note on sources:** No extra lecture/lab text was attached inside the `[Notebook sources]` block for this turn, so these additions are general power-systems conventions.
+
+### Micro-Examples
+* **Inductive load MC:** Current lags voltage, $P > 0$ (if RL), and $Q > 0$ (load convention); adding a shunt capacitor cancels part of $Q$ and raises PF toward $1$.
+* **Shunt cap bank:** At $V_{LL} = 500\text{ kV}$ with $I_L = 1.0\text{ kA}$ balanced, $S_{3\phi} = \sqrt{3}(500)(1.0) \approx 866\text{ MVA}$.
+
 
 
