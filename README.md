@@ -399,4 +399,42 @@ $$Z_B = \frac{V_B^2}{S_B}$$
 * **Why vars still matter:** Even with zero net energy transfer, the oscillating reactive current still increases total current `|I|`, causing real `I²R` line heating, voltage drops, and using up equipment thermal capacity (`|S| = √(P² + Q²)`).
 * **Simple analogy:** **Watts** are drinking the coffee (energy actually consumed); **vars** are the liquid sloshing back and forth in the mug (energy borrowed and returned every cycle without leaving the cup).
 
+**Anchor:** `[LINE-RLC-SHEET]` | **Scope:** Solving a 3-phase transmission line problem (`230 kV`, Falcon conductor, `100 mi`) using the **`Line RLC Calculations`** tab of `Line Characteristic Calculations (2).xlsx`, with exact cell inputs and outputs.
+
+### Step 1: Convert Inputs & Enter in Yellow Cells (`Line RLC Calculations` tab)
+Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, `1 in = 2.54 cm`):
+
+| Cell | Field | Given Value | Value to Enter | Unit |
+| :--- | :--- | :--- | :--- | :--- |
+| **`B5`** | Line Length | `100 miles` | **`160.93`** | `km` |
+| **`B6`** | Line Voltage (P-P) | `230 kV` | **`230`** | `kV` |
+| **`B9`** | A-B Phase Spacing | `30 ft` | **`9.144`** | `m` |
+| **`B10`** | B-C Phase Spacing | `30 ft` | **`9.144`** | `m` |
+| **`B11`** | A-C Phase Spacing | `60 ft` | **`18.288`** | `m` |
+| **`B15`** | Resistance | `0.059 Ω/mi` | **`0.059`** *(no conversion)* | `ohms/mi` |
+| **`B16`** | Diameter | `1.545 in` | **`3.9243`** | `cm` |
+| **`B19`** | GMR *(overwrite `=B18`!)* | `0.0520 ft` | **`0.01585`** *(0.0520 × 0.3048)* | `m` |
+
+### Step 2: Read Calculated Outputs (Blue Cells)
+* **Intermediate checks:**
+  * `B12` (GMD) = **`11.5204 m`**
+  * `B17` (Radius for capacitance) = **`0.01962 m`**
+  * `B23` (Inductive Reactance / km) = **`0.4968 Ω/km`**
+  * `B24` (Capacitance / km) = **`0.008721 µF/km`** *(labeled `mF/km` in the sheet, but formula uses `10^-6`)*
+  * `B25` (Total Line Capacitance) = **`1.4035 µF`**
+  * `B26` (Total Capacitive Reactance, `Xc`) = **`1889.97 Ω`**
+* **Part (b) — Total Line Parameters (100 miles):**
+  * **Inductive Reactance (`B32`):** **`79.95 Ω`** (`0.4968 Ω/km × 160.93 km`)
+  * **Resistance (`B29`):** **`5.90 Ω`** (`0.059 Ω/mi × 100 mi`)
+  * **Capacitive Admittance (`B27` / `B33`):** **`0.000529 S`** (**`529.11 µS`**)
+  * **Series Impedance (`B34`):** **`5.90 + j79.95 Ω`**
+* **Part (c) — Line Charging VARs (Energized from One End):**
+  * **Read Cell `I34`** (`=B6^2 * B33`): **`27.99 Mvar`** (supplies reactive power to the system)
+  * *(Bonus sanity check from sheet: `I32` characteristic impedance `Zc` = **`388.72 Ω`**, `I33` SIL = **`136.09 MW`**—both right inside the sheet's typical `230 kV` range of `365–395 Ω` and `134–145 MW`.)*
+
+### Gotchas
+* **Always check `B19` (GMR):** By default `B19 = B18` (an approximation from diameter using `0.7788 × r`). Because the problem gives the exact table GMR (`0.0520 ft`), convert it to meters (`0.01585 m`) and **overwrite `B19`**.
+* **Resistance cell `B15` stays in `Ω/mi`:** Do *not* convert `0.059 Ω/mi` to `Ω/km` before typing it in—cell `B28` already divides by `1609.3 / 1000`.
+* **Cell `B24` label typo:** The sheet prints `mF/kM` (millifarads) instead of `µF/km` (microfarads), though `B26` properly multiplies by `0.000001`.
+
 
