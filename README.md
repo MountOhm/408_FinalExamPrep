@@ -248,5 +248,19 @@ $$Z_B = \frac{V_B^2}{S_B}$$
   * Shunt/load impedances follow the same $Z_{\text{pu}} = Z_{\Omega}/Z_{\text{base}}$ rule; for a purely resistive load at nominal voltage, $R_{\text{pu}} \approx S_{\text{base},3\phi}/P_{\text{load}}$.
 * **Micro-example:** With $S_{\text{base}} = 100\text{ MVA}$ and $V_{\text{base}} = 230\text{ kV}$, $Z_{\text{base}} = 230^2/100 = 529\ \Omega$; a $52.9\ \Omega$ line is $0.10\text{ pu}$.
 
+**Anchor:** `[SEQ-CLOCK]` | **Scope:** Phasor rotation (CCW), phase sequences (`abc` vs. `acb`), reference angles, and transformer clock/vector notation.
+
+* **Phasor rotation convention:** Standard AC phasors rotate **counterclockwise (CCW)** at angular frequency $\omega$. If $V_a$ is the reference ($0^\circ$), leading phasors have **positive** angles and lagging phasors have **negative** angles.
+* **Phase sequences (`abc` vs. `acb`):**
+  * **Positive (`abc`, normal):** $V_a = V\angle 0^\circ$, $V_b = V\angle -120^\circ$ ($+240^\circ$), $V_c = V\angle +120^\circ$ ($-240^\circ$). Under CCW rotation, the peaks pass a fixed sensor in the order **A $\rightarrow$ B $\rightarrow$ C**.
+  * **Negative (`acb`, reverse):** $V_a = V\angle 0^\circ$, $V_b = V\angle +120^\circ$, $V_c = V\angle -120^\circ$. Under CCW rotation, peaks pass in the order **A $\rightarrow$ C $\rightarrow$ B** (matches ANSI **47** phase-sequence checks).
+* **Symmetrical components operator:** $a = 1\angle 120^\circ = -\frac{1}{2} + j\frac{\sqrt{3}}{2}$, $a^2 = 1\angle 240^\circ = 1\angle -120^\circ$, and $1 + a + a^2 = 0$.
+* **Clock / vector-group notation (transformers):** Expresses the phase shift from HV to LV using a 12-hour clock where **1 hour = $30^\circ$** (e.g., `Dyn11` $\rightarrow$ $11 \times 30^\circ = 330^\circ \equiv -30^\circ$ lag; `Yd1` $\rightarrow$ $30^\circ$ lead; `Dyn5` $\rightarrow$ $150^\circ$). Confirm whether the standard/diagram defines shift as $V_{\text{LV}}$ relative to $V_{\text{HV}}$ or vice versa.
+* **Gotchas:**
+  * Changing the reference phasor (e.g., setting $V_{ab} = V\angle 0^\circ$ instead of $V_a = V\angle 0^\circ$) shifts *all* angles by the same offset—relative phase differences stay invariant.
+  * In `abc` with $V_a = 1\angle 0^\circ$, $V_{ab} = \sqrt{3}\,V\angle +30^\circ$ (leads $V_a$ by $30^\circ$).
+  * Do not confuse **sequence** (`abc` vs. `acb`, physical rotation order) with **symmetrical component sequence** ($0, 1, 2$ = zero, positive, negative).
+* **Micro-example:** In `abc` sequence with $V_a = 1\angle 0^\circ$ and a `Dyn11` transformer ($-30^\circ$ shift), the corresponding shifted phasor moves by $-30^\circ$ (1 clock step backward from 12 to 11).
+
 
 
