@@ -471,4 +471,37 @@ Use the sheet's own conversion constants (`1 mi = 1609.3 m`, `1 ft = 0.3048 m`, 
 * **Single-phasing risk:** Distribution cutouts are single-phase—if one phase blows on a 3-phase load, the remaining two phases can stay energized and damage motors.
 * **Oversizing consequences (Part c):** Replacing `40T` with `100T` loses fault-clearing speed, increasing arc-flash energy, conductor/transformer thermal stress, and risk of **upstream breaker/recloser tripping** (losing coordination).
 
+**Anchor:** `[HP-VS-GAS-HYBRID]` | **Scope:** Heat pump vs. natural gas furnace switchover temperature (break-even COP), delivered heating cost, and CO2e emissions comparison.
+
+<img width="671" height="494" alt="image" src="https://github.com/user-attachments/assets/b463202c-1f5c-42f4-b542-776ee338a733" />
+
+
+### Part (a) — Cost-Minimizing Switchover Temperature
+* **Convert both fuel prices to `$/GJ` of delivered heat:**
+  * **Electricity price (input):** `$0.14/kWh ÷ 0.0036 GJ/kWh` = **`$38.89/GJ`**
+  * **Natural gas cost (delivered at 95% efficiency):** `$8.50/GJ ÷ 0.95` = **`$8.95/GJ`**
+* **Find break-even `COP`** (where heat pump delivered cost = gas delivered cost):
+  * `COP_break-even = $38.89 / $8.95` = **`4.35`**
+* **Find switchover temperature** from the linear model (`COP = 3.5` at `18 °C`, `COP = 1.5` at `-20 °C`):
+  * Slope: `(3.5 - 1.5) / (18 - (-20)) = 2.0 / 38` = **`0.05263 / °C`**
+  * Equation: `COP(T) = 1.5 + 0.05263 × (T + 20)`
+  * Solve for `T` at `COP = 4.35`:
+    * `T = -20 + (4.35 - 1.5) / 0.05263` = **`34.1 °C`**
+* **Conclusion for Part (a):**
+  * Because the heat pump never reaches `COP = 4.35` anywhere in its operating range (`18 °C` down to `-20 °C`, max `COP = 3.5`), **natural gas is cheaper at all heating temperatures**.
+  * To minimize operating cost, you would **leave the heat pump off and burn 100% natural gas** whenever heating is needed (technically, switch off below `34.1 °C`).
+
+### Part (b) — Emissions Comparison (100% Renewable Electricity, Gas = `52 kg CO2e/GJ` input)
+* **i. 100% Natural Gas Use (per GJ of delivered heat):**
+  * `Emissions_gas = 52 kg CO2e/GJ ÷ 0.95` = **`54.74 kg CO2e/GJ`** *(delivered heat)*
+  * *(Or `0.197 kg CO2e/kWh` of delivered heat)*
+* **ii. Optimal-Cost Heating (Gas/Electric Hybrid):**
+  * Since **100% natural gas** is already the lowest-cost option at all heating temperatures from Part (a), the optimal-cost hybrid is simply **100% gas** — producing the exact same emissions: **`54.74 kg CO2e/GJ`** *(delivered heat)*.
+  * *(By contrast, running the 100%-renewable heat pump would produce **`0 kg CO2e/GJ`**, meaning minimizing cost conflicts directly with minimizing emissions here.)*
+
+### Gotchas
+* **Extrapolated switchover above room temperature:** Getting a break-even temperature above `18 °C` (here `34.1 °C`) is a classic exam result—it simply means electricity is too expensive relative to gas for the heat pump to ever break even on operating cost alone.
+* **Always divide by efficiency (`η` or `COP`)** for delivered cost and delivered emissions.
+* **No total annual load given:** Because no `GJ/year` or heating degree-days are provided, report emissions normalized per unit of delivered heat (**`kg CO2e/GJ`**).
+
 
