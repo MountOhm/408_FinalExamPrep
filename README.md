@@ -44,7 +44,25 @@
 * **51 lookup:** A feeder sees $3\times$ pickup on a **51** relay; it waits a coordinated time delay to let a lateral fuse/breaker clear before tripping.
 * **87 check:** Balanced $1.0\text{ pu}$ through-current enters HV and leaves LV with matched CT scaling $\rightarrow I_{\text{diff}} \approx 0 \rightarrow$ no trip; internal turn-to-turn fault $\rightarrow I_{\text{diff}} > \text{pickup} \rightarrow$ trip.
 
+## Section 2: `[VOLT-LL-LG]` Line-to-Line vs. Line-to-Ground Voltage Conventions
 
+**Anchor:** `[VOLT-LL-LG]` | **Scope:** Fast lookup for nominal system voltage ratings (e.g., `500 kV`), converting between line-to-line ($V_{LL}$) and line-to-ground/neutral ($V_{LN}$), and checking per-unit base conventions.  
+**Source grounding:** General power systems / IEEE nominal-voltage convention (no explicit $V_{LL}$ vs. $V_{LN}$ conversion table retrieved in `408 Energy Systems Final Exam` or `ENGR 408` sources yet; flag to verify against your course's per-unit lecture notes).
+
+### Rule of Thumb (`Ctrl+F` by `500 kV`, `V_LL`, `V_LN`)
+* **Default meaning:** Unless explicitly stated as line-to-neutral/ground, a **500 kV** rating means **500 kV line-to-line (RMS)** ($V_{LL} = 500\text{ kV}$).
+* **Balanced 3-phase conversion:**
+  $$V_{LN} = \frac{V_{LL}}{\sqrt{3}}, \qquad V_{LL} = \sqrt{3}\,V_{LN}$$
+* **For 500 kV:** $V_{LN} = \frac{500\text{ kV}}{\sqrt{3}} \approx 288.68\text{ kV}_{\text{rms}}$ to ground (in a solidly grounded Y system).
+
+### Gotchas & Sign Conventions
+* **Wye vs. Delta ratings:** Equipment nameplates and system ratings usually quote $V_{LL}$, even if windings are connected in Y or $\Delta$.
+* **Ungrounded / impedance-grounded / faulted states:** $V_{LN} = V_{LL}/\sqrt{3}$ assumes balanced nominal operation; during a single line-to-ground fault on an ungrounded or resonant-grounded system, healthy phases can rise toward $V_{LL}$ (or higher).
+* **Per-unit (pu) traps:** Match $V_{\text{base},LL}$ with 3-phase $S_{\text{base},3\phi}$, or $V_{\text{base},LN}$ with per-phase $S_{\text{base},1\phi}$—never mix them.
+* **Three-phase power:** $S_{3\phi} = \sqrt{3}\,V_{LL} I_L = 3\,V_{LN} I_{\phi}$ (for Y, $I_L = I_{\phi}$).
+
+### Micro-Example
+* Given a **500 kV** line carrying $I_L = 1.0\text{ kA}$ balanced: $V_{LN} \approx 288.7\text{ kV}$ and $S_{3\phi} = \sqrt{3}(500\text{ kV})(1.0\text{ kA}) \approx 866\text{ MVA}$.
 
 
 ## Section 1: `[DEV-ANSI-EX]`
