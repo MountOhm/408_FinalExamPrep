@@ -289,5 +289,29 @@ $$Z_B = \frac{V_B^2}{S_B}$$
 * **Breaker vs. Switch vs. Fuse:** **Circuit breaker** interrupts faults; **switch** isolates (no fault interruption); **fuse** is 1$\phi$ sacrificial fault protection.
 * **VT vs. CVT:** Below **72 kV** $\rightarrow$ inductive **VT**; higher voltages $\rightarrow$ capacitive **CVT**.
 
+**Anchor:** `[SLD-SYM]` | **Scope:** One-line / single-line diagram (SLD) reading checklist, switching/protection symbols, grounding/winding cues, and common exam traps (also called a PIC / person-in-control map on distribution systems).
+
+* **Symbols to recognize fast (`Ctrl+F` by `SLD`, `breaker`, `disconnect`, `ground`):**
+  * **Circuit breaker (52):** Square/box (often filled/colored when closed, hollow/open when open); trips fault current.
+  * **Disconnect / isolator switch:** Angled blade/gap (no fault-interrupting rating); look for **pairings** bracketing a breaker for visible isolation.
+  * **Recloser (79):** Breaker-like symbol with reclosing/trip-free or `79` tag; common on feeders outside the substation.
+  * **Fuse / cutout:** Sawtooth/squiggle or angled drop-out line; always single-phase in distribution SLDs.
+  * **Transformer:** Two (or three) coupled circles/loops or `Y`/`Δ` markings; check vector group, MVA, %X, and tap/regulator arrows.
+  * **CT / VT (CVT):** Small core/ring on a line (CT) or two-winding/capacitor tap off a bus (VT/CVT); check polarity dots for `87` zones.
+  * **Shunt capacitor / reactor:** Parallel capacitor plates (`-||-`) or coil (`~`) hanging off a bus; note fixed vs. switched.
+  * **Surge arrester:** Valve/zig-zag branch to ground near transformers/cables.
+  * **Ground / neutral:** Solid ground (3-bar/rake), resistance/reactance-grounded neutral (resistor/inductor before ground), or ungrounded/floating.
+* **What to check FIRST on any SLD (60-second scan):**
+  * **Normal open/closed states & tie points:** Identify normally open (NO) vs. normally closed (NC) switches, loop splits, and backup feeds before assuming fault paths.
+  * **Voltage zones & transformer boundaries:** Mark every step-up/step-down ratio so you don't cross per-unit zones or mix $V_{LL}$ bases.
+  * **Grounding path for zero-sequence ($I_0$):** Ground faults only return through grounded Y neutrals/paths; delta and ungrounded sides block $I_0$ flow.
+  * **Protection zones (`87`, `21`, `50/51`):** Trace CT locations to see whether a fault is *inside* or *outside* a differential boundary.
+  * **Source/generation equivalents:** Check swing/slack bus, fault MVA/Thevenin equivalents, and DG/IPP interconnection points.
+* **Gotchas:**
+  * **Vintage / PIC map drift:** Field diagrams can lag actual switching states—verify tags/clearances before assuming de-energization.
+  * **Single-phase vs. three-phase notation:** A single line does *not* mean single-phase; look for slash marks, `1Ø`/`3Ø` labels, or per-phase gang-operated notes.
+  * **Open-point backfeed:** Parallel feeders with an open tie can still backfeed if a crew closes the wrong switch.
+* **Micro-example:** Reading a feeder SLD with a closed breaker (`52`), open tie switch, `Y-Δ` transformer, and blown `1Ø` cutout: load is fed radially from the main bus, zero-sequence fault current stops at the `Δ` side, and the blown cutout can leave remaining phases energized (single-phasing risk).
+
 
 
