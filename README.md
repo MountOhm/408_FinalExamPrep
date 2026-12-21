@@ -386,4 +386,17 @@ $$Z_B = \frac{V_B^2}{S_B}$$
   * Consumption = `(175 Wh/km × 100 km) / 1000` = **17.5 kWh/100 km**
   * Cost = `17.5 kWh/100 km × $0.14/kWh` = **$2.45/100 km** * **Comparison:** The **EV is cheaper by $9.45/100 km**—the gasoline car costs **4.86×** as much per `100 km`. * **Gotcha (extra given info):** The `33 MJ/L` and `25\%` efficiency are **not needed** to find `$/100 km` because fuel consumption (`7 L/100 km`) and EV consumption (`175 Wh/km`) are already given directly. (Sanity check: `7 L × 33 MJ/L × 0.25 = 57.75 MJ = 16.04 kWh/100 km` of useful mechanical energy, right in line with the EV's `17.5 kWh/100 km`.)
 
+**Anchor:** `[WATT-VS-VAR]` | **Scope:** Why watts (W) and vars (var) share the same units (`J/s = V × A`), yet only watts perform net physical work over an AC cycle.
+
+* **Core reason (phase angle, not units):** Both `P` (W) and `Q` (var) multiply voltage (`J/C`) by current (`C/s`) to get `J/s`, but the **direction of energy flow** depends on whether `v(t)` and `i(t)` are in phase or shifted in time:
+  * **Real power (Watts, `P = V I cos θ`):** Driven by the **in-phase** component of current (`I cos θ`). Because `v(t)` and `i(t)` have the same sign most/all of the time, their product `p(t)` is predominantly positive—meaning energy flows one way (source → load) and is **permanently converted** into heat, light, or mechanical work.
+  * **Reactive power (vars, `Q = V I sin θ`):** Driven by the **90°-out-of-phase (quadrature)** component of current (`I sin θ`). Because `v(t)` and `i(t)` swap signs relative to each other every quarter-cycle, energy flows **into** the load for one quarter-cycle (charging an electric field in `C` or a magnetic field in `L`) and **back to the source** on the next quarter-cycle. The average over a full cycle is **zero**.
+* **Instantaneous power check:**
+  $$p(t) = v(t)i(t) = P[1 - \cos(2\omega t)] - Q\sin(2\omega t)$$
+  * Average of `P[1 - cos(2ωt)]` over one cycle = **`P` (non-zero net work)**.
+  * Average of `-Q sin(2ωt)` over one cycle = **`0` (zero net work)**.
+* **Units vs. naming convention:** Dimensionally, `W`, `var`, and `VA` are all `J/s` (`V × A`). Engineers give them different names specifically to distinguish **net-transfer rate (`W`)**, **oscillating-storage rate (`var`)**, and **total conductor-loading capacity (`VA`)**.
+* **Why vars still matter:** Even with zero net energy transfer, the oscillating reactive current still increases total current `|I|`, causing real `I²R` line heating, voltage drops, and using up equipment thermal capacity (`|S| = √(P² + Q²)`).
+* **Simple analogy:** **Watts** are drinking the coffee (energy actually consumed); **vars** are the liquid sloshing back and forth in the mug (energy borrowed and returned every cycle without leaving the cup).
+
 
