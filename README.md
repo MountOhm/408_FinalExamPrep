@@ -83,5 +83,41 @@
 ### Micro-Example
 * Given a **500 kV** line carrying $I_L = 1.0\text{ kA}$ balanced: $V_{LN} \approx 288.7\text{ kV}$ and $S_{3\phi} = \sqrt{3}(500\text{ kV})(1.0\text{ kA}) \approx 866\text{ MVA}$.
 
+* ## Section 3: `[VAR-SHUNT-CAP]` Shunt Capacitors & Reactive Power (VAR) Conventions
+
+**Anchor:** `[VAR-SHUNT-CAP]` | **Scope:** Quick lookup for how ideal shunt capacitors (and inductors) behave with reactive power ($Q$), sign conventions, and common exam configurations (Y vs. $\Delta$, shunt vs. series).  
+**Source grounding:** General power systems / IEEE convention (verify sign convention against your lecture slides—some textbooks use $Q_{\text{cap}} < 0$ from a *load* perspective, while others say it *supplies* $+Q$ from a *generator* perspective).
+
+### Core Answer (`Ctrl+F` by `shunt capacitor`, `vars`, `leading`)
+* **Categorization:** An ideal shunt capacitor is a **source (supplier/generator) of reactive power (vars)** to the AC system (equivalently, it **absorbs negative vars**, $Q < 0$, in load convention).
+* **Current–Voltage:** Current **leads** voltage by $90^\circ$ ($\theta = -90^\circ$ for impedance $Z = -jX_C$).
+* **Effect on system:** Raises/supports local bus voltage and improves **lagging power factor** toward unity.
+
+### Quick Comparison Table (Shunt vs. Series & Cap vs. Inductor)
+
+| Element / Config | VAR Role | $I$ vs. $V$ | Typical Exam Use / Effect |
+| :--- | :--- | :--- | :--- |
+| **Shunt Capacitor** | **Supplies** vars (absorbs $-Q$) | $I$ **leads** $V$ by $90^\circ$ | Voltage support, PF correction at load/substation bus |
+| **Shunt Inductor (Reactor)** | **Absorbs** vars ($+Q > 0$) | $I$ **lags** $V$ by $90^\circ$ | Controls overvoltage on lightly loaded/long transmission lines (Ferranti effect) |
+| **Series Capacitor** | **Supplies** vars (proportional to $I^2 X_C$) | $I$ **leads** $V_C$ by $90^\circ$ | Cancels line inductive reactance $X_L$ to increase power transfer limit |
+
+### Key Equations & Y vs. $\Delta$ Configurations
+* **Per-phase reactive power:**
+  $$Q_{1\phi} = \frac{V_{\text{cap}}^2}{X_C} = \omega C V_{\text{cap}}^2, \qquad Q_{3\phi} = 3\,Q_{1\phi}$$
+* **Wye (Y) vs. Delta ($\Delta$) bank** (for the **same** per-capacitor $C$ and line-to-line voltage $V_{LL}$):
+  * **$\Delta$-connected:** $V_{\text{cap}} = V_{LL} \implies Q_{3\phi,\Delta} = 3\,\omega C V_{LL}^2$
+  * **Y-connected:** $V_{\text{cap}} = \dfrac{V_{LL}}{\sqrt{3}} \implies Q_{3\phi,Y} = 3\,\omega C \left(\dfrac{V_{LL}}{\sqrt{3}}\right)^2 = \omega C V_{LL}^2$
+  * **Ratio rule:** $Q_{3\phi,\Delta} = 3\,Q_{3\phi,Y}$ (same $C$ in $\Delta$ delivers **3× the vars** as Y; conversely, to get the same $Q_{3\phi}$, you need $C_Y = 3\,C_\Delta$).
+
+### Gotchas & Sign Conventions
+* **Active power:** Ideal capacitor has $P = 0\text{ W}$ (purely reactive).
+* **Voltage dependence:** Shunt cap VAR output drops as $V^2$ during sags ($Q \propto V^2$)—less support right when you need it most.
+* **Resonance / harmonics:** Shunt caps can form parallel/series resonance with system inductance, amplifying harmonics.
+* **Exam phrasing trap:** Always state both clearly if unsure of the grader's sign convention: *"acts as a source/supplier of reactive power (supplies vars to the grid; absorbs negative vars)."*
+
+### Micro-Example
+* **Prompt:** *In a 3-phase AC system, how is an ideal shunt capacitor categorized with respect to reactive power (vars)?*
+* **Answer:** It is a **reactive power source (supplier/generator)**—it supplies lagging vars to (or equivalently absorbs negative vars from) the system, draws current leading voltage by $90^\circ$, and boosts bus voltage / power factor.
+
 
 
