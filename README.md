@@ -262,5 +262,32 @@ $$Z_B = \frac{V_B^2}{S_B}$$
   * Do not confuse **sequence** (`abc` vs. `acb`, physical rotation order) with **symmetrical component sequence** ($0, 1, 2$ = zero, positive, negative).
 * **Micro-example:** In `abc` sequence with $V_a = 1\angle 0^\circ$ and a `Dyn11` transformer ($-30^\circ$ shift), the corresponding shifted phasor moves by $-30^\circ$ (1 clock step backward from 12 to 11).
 
+**Anchor:** `[SUB-EQUIP]` | **Scope:** Quick lookup for substation layouts, common high-voltage/distribution equipment, and what each device does.  
+**Source grounding:** `ENGR 408 Lectures - Week 9F.pdf` & `ENGR 408 Lectures - Week 11W.pdf` (plus general power-systems context for standard busbar/grounding/control-house roles).
+
+### Common Substation Equipment (`Ctrl+F` by device name)
+
+| Equipment | What It Does / Core Function | Key Notes & Gotchas |
+| :--- | :--- | :--- |
+| **Power Transformer** | Steps voltage up (generation/transmission) or down (supply to distribution/customers). | Substation units are large oil-filled banks; distribution equivalents are pole-mounted ("cans") or ground-mounted ("padmounts"). |
+| **Circuit Breaker (ANSI 52)** | Interrupts normal load **and fault current** on trip command from protective relays. | Almost always located inside substations; paired with **disconnect switches** on both sides for visible isolation during maintenance. |
+| **Disconnect / Isolator Switch** | Used for **load transfer and visible physical isolation**—**NOT** for fault interruption. | May be 1$\phi$ or 3$\phi$ ("gang-operated"), typically manual. Never open a plain disconnect under load/fault unless rated as a load-break switch. |
+| **Recloser (ANSI 79)** | Automatic fault interruption and reclosing to clear temporary faults; locks out if permanent. | Typically located out on distribution feeders (outside substations); may be 1$\phi$ or 3$\phi$. |
+| **Voltage Transformer (VT / CVT)** | Steps high voltage down ("across" measurement) for metering and relays. | Inductive **VTs** used at lower voltages ($< 72\text{ kV}$); capacitive **CVTs** used at higher voltages (capacitor in series with primary reduces turns ratio). |
+| **Current Transformer (CT)** | Steps high line current down (series measurement) for protection relays and meters. | **Never open-circuit** an energized CT secondary (causes dangerous high voltage). |
+| **Surge / Lightning Arrestor** | Shunts high-voltage impulses (lightning strikes, switching surges) safely to ground. | Applied universally to high-value assets like power transformers and HV cable terminations. |
+| **Voltage Regulator** | Adjustable-ratio autotransformer (1$\phi$ or 3$\phi$) that holds bus/feeder voltage near constant. | Compensates for voltage drops/rises as load changes. |
+| **Capacitor Bank (Shunt)** | Injects reactive current ($Q$) to support bus voltage and improve lagging PF. | May be fixed or switched; output drops as $V^2$ during sags. |
+| **Current-Limiting Reactor** | Series inductor installed to increase impedance and reduce available fault current. | Helps keep fault levels within existing breaker interrupting ratings. |
+| **Fuses (Cutouts)** | Simple, low-cost overcurrent and fault protection. | Always **single-phase**—can cause single-phasing on 3$\phi$ loads if one blows. |
+| **Busbars** | Rigid conductors (tubes/bars/strands) tying incoming and outgoing feeders, transformers, and breakers together inside the yard. | Common configurations: single bus, main-and-transfer, breaker-and-a-half, ring bus. |
+| **Metering Units & Fault Detectors** | **Metering units:** HV revenue metering between utility and customer. **Fault detectors:** clip-on indication-only devices that flag overcurrent events. | Fault detectors do *not* interrupt current—they just speed up crew patrolling. |
+| **Control House / Relay Panels** | Houses protective relays (e.g., 50/51, 87, 11), SCADA/RTUs, DC battery bank, and communications. | DC batteries power tripping coils and relays even when AC station service is lost during a fault. |
+| **Grounding Grid** | Buried copper mesh beneath the substation yard to keep step and touch potentials safe during ground faults. | All metallic frames, arrestors, transformer tanks, and neutrals tie into it. |
+
+### Gotcha Summary
+* **Breaker vs. Switch vs. Fuse:** **Circuit breaker** interrupts faults; **switch** isolates (no fault interruption); **fuse** is 1$\phi$ sacrificial fault protection.
+* **VT vs. CVT:** Below **72 kV** $\rightarrow$ inductive **VT**; higher voltages $\rightarrow$ capacitive **CVT**.
+
 
 
