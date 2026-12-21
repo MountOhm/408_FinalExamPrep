@@ -313,5 +313,39 @@ $$Z_B = \frac{V_B^2}{S_B}$$
   * **Open-point backfeed:** Parallel feeders with an open tie can still backfeed if a crew closes the wrong switch.
 * **Micro-example:** Reading a feeder SLD with a closed breaker (`52`), open tie switch, `Y-Δ` transformer, and blown `1Ø` cutout: load is fed radially from the main bus, zero-sequence fault current stops at the `Δ` side, and the blown cutout can leave remaining phases energized (single-phasing risk).
 
+**Anchor:** `[UNIT-CONV]` | **Scope:** Fast unit-conversion reference for energy, power, length/area, and per-unit scaling in `Ctrl+F` lookups.
+
+* **Energy (`1 kWh = 3.6 MJ = 0.0036 GJ`):**
+  * `1 GJ = 277.78 kWh` (`1 MWh = 3.6 GJ`, `1 GWh = 3.6 TJ`)
+  * `1 kWh = 3,412.14 BTU` (`1 MMBtu ≈ 1.055 GJ`, `1 therm ≈ 0.1055 GJ`)
+* **Power (`1 MW = 1,000 kW = 10^6 W`):**
+  * `1 hp (mechanical) ≈ 0.746 kW` (`1 kW ≈ 1.341 hp`)
+  * `Energy (kWh) = Power (kW) × Time (h)` (watch `MW` vs. `MWh`, `kW` vs. `kWh`, and `kVA` vs. `kW` via `PF`)
+* **Distance & Conductor Units (from `Line Characteristic Calculations` sheet):**
+  * `1 mi = 1.60934 km` (`1 km = 0.62137 mi`, `1 ft = 0.3048 m`, `1 in = 2.54 cm = 0.0254 m`)
+  * Convert `Ω/mi` to `Ω/km` by dividing by `1.60934` before multiplying by line length in `km`.
+* **SI Prefixes (`Ctrl+F` by `M`, `G`, `T`, `k`):**
+  * `k = 10^3`, `M = 10^6`, `G = 10^9`, `T = 10^{12}` (so `MVA / kV = kA` only when units are aligned: `I_kA = S_MVA / (√3 × V_kV)`).
+* **Gotchas:**
+  * Check **HHV vs. LHV** before converting fuel/thermal heat rates to electrical `kWh`.
+  * Keep **per-unit bases** (`S_base` in MVA, `V_base` in kV) matched before applying `Z_base = V_base^2 / S_base`.
+* **Micro-example:** A `10 GJ` heat load is `10 × 277.78 = 2,777.8 kWh` (`2.78 MWh`); if delivered over `2 h` at `PF = 1`, average power is `1.39 MW`.
+
+**Anchor:** `[CAP-ENERGY]` | **Scope:** Capacity (power/flow rate) vs. energy (volume/fuel/storage over time), reservoir analogies, and sizing/duration math.
+
+* **Core distinction:**
+  * **Capacity (Power / Rate):** Maximum instantaneous (or peak-window) delivery rate—e.g., `MW`, `kW`, `GW`, `MVA` (analogous to **pipe diameter** or **maximum flow rate** in $\text{m}^3/\text{s}$).
+  * **Energy (Volume / Commodity):** Total quantity accumulated, stored, or delivered over time—e.g., `MWh`, `kWh`, `GWh`, `GJ` (analogous to **reservoir volume**, **tank size**, or **fuel stockpile**).
+* **Key relationship:**
+  $$E = \int P(t)\,dt \approx P_{\text{avg}}\cdot t, \qquad \text{Duration (h)} = \frac{E_{\text{usable}}\ (\text{MWh})}{P_{\text{rated}}\ (\text{MW})}$$
+* **Hydro / BESS / Thermal parallels:**
+  * **Pumped hydro / reservoir:** Head & turbine rating set power capacity (`MW`); live storage volume (`m³` or `acre-ft`) sets energy (`MWh`).
+  * **Battery (BESS):** Inverter/cell power rating sets `MW` (or `C`-rate); usable state-of-charge window sets `MWh`.
+  * **Fuel-based plants:** Generator rating sets `MW`; fuel tank/coal pile/gas storage sets `MWh` (or `GJ` of chemical energy before heat-rate losses).
+* **Gotchas:**
+  * **Nameplate vs. usable:** State-of-charge limits, reserve margins, depth-of-discharge, and head/efficiency drops mean *installed* capacity/volume $\neq$ *dispatchable/usable* capacity/energy.
+  * **Duration coupling:** Adding more `MWh` does not raise peak `MW` if the inverter/turbine/line is the bottleneck (and vice versa).
+  * **Unit trap:** Do not compare `MW` directly to `MWh`—always check the time window (`h`) and conversion factor (`1 MWh = 3.6 GJ`).
+* **Micro-example:** A `50 MW / 200 MWh` battery can output `50 MW` for up to `4 h` (`200 / 50 = 4`), or `25 MW` for `8 h` (ignoring losses/reserves).
 
 
