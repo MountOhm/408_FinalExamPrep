@@ -577,4 +577,33 @@ A substation with 2 tranfomers that are 63 to 12kv rating, 2 incoming lines at 6
 * **Cost vs. emissions divergence:** When electricity is clean (e.g., 100% renewable) but expensive relative to gas, pure cost minimization can pick 100% gas while emissions minimization picks electric/heat-pump operation.
 * **Hybrid check:** Always compare **delivered** cost and **delivered** emissions (`input / η` or `input / COP`) at the actual outdoor temperature before concluding which source wins.
 
+**Anchor:** `[STOICH-CO2-EF]` | **Scope:** Calculating stoichiometric `CO2` emission factors (`kg CO2 / kg fuel`) from a hydrocarbon combustion formula (`CxHy`), converting to energy intensity (`kg CO2 / GJ`), and comparing thermal fuels.
+
+### Core Formula & Derivation
+* **Balanced complete combustion:**
+  $$\text{C}_x\text{H}_y + \left(x + \frac{y}{4}\right)\text{O}_2 \rightarrow x\,\text{CO}_2 + \frac{y}{2}\text{H}_2\text{O}$$
+* **Molar masses (approx.):** `C ≈ 12.011 kg/kmol`, `H ≈ 1.008 kg/kmol`, `CO2 ≈ 44.009 kg/kmol` (`12.011 + 2 × 15.999`).
+* **Mass-based emission factor (`kg CO2 / kg fuel`):**
+  $$\text{EF}_{\text{mass}} = \frac{x \cdot M_{\text{CO}_2}}{x \cdot M_{\text{C}} + y \cdot M_{\text{H}}}$$
+  *(Because all carbon in `CxHy` becomes `x` moles of `CO2` under complete combustion.)*
+* **Energy-based emission intensity (`kg CO2 / GJ`):**
+  $$\text{EF}_{\text{energy}} = \frac{\text{EF}_{\text{mass}}\ (\text{kg CO}_2/\text{kg})}{\text{Energy Content}\ (\text{MJ/kg})} \times 1000$$
+
+### Micro-Example (Comparing Methane vs. Octane)
+* **Natural Gas / Methane (`CH4`, `x = 1, y = 4`):**
+  * Fuel molar mass: `12.011 + 4(1.008) = 16.043 kg/kmol`
+  * `EF_mass = (1 × 44.009) / 16.043` = **`2.74 kg CO2 / kg`** *(slide table: `~2.75`)*[cite: 8]
+  * At `54 MJ/kg`: `(2.743 / 54) × 1000` = **`50.8 kg CO2 / GJ`**[cite: 8]
+* **Gasoline / Octane proxy (`C8H18`, `x = 8, y = 18`):**
+  * Fuel molar mass: `8(12.011) + 18(1.008) = 114.232 kg/kmol`
+  * `EF_mass = (8 × 44.009) / 114.232` = **`3.08 kg CO2 / kg`** *(slide table: `~3.30` for commercial gasoline blends/additives)*[cite: 8]
+  * At `46.5 MJ/kg`: `(3.082 / 46.5) × 1000` = **`66.3 kg CO2 / GJ`**[cite: 8]
+* **Takeaway:** Per kg of fuel, `CH4` is lower than `C8H18` by `~0.34 kg CO2/kg` (stoichiometric), and per unit of energy (`GJ`), its higher heating value (`54` vs. `46.5 MJ/kg`) makes the advantage even larger[cite: 8].
+
+### Gotchas & Exam Traps
+* **Mass vs. Energy comparison:** A table of `kg CO2 / kg fuel` is *not* enough on its own to compare heating/transport value—always normalize by `MJ/kg` (or `kWh/kg`) when comparing fuels with different energy densities[cite: 8].
+* **Stoichiometric vs. real-world blend factors:** Pure `C8H18` gives `~3.08 kg CO2/kg`, whereas real gasoline/refinery tables often quote slightly higher values (`~3.30`) due to blend composition and reporting conventions[cite: 8].
+* **Coal & heteroatoms:** Complex fuels like coal (`C135H96O9NS`) contain oxygen, nitrogen, and sulfur—so you can't use the simple `CxHy` shortcut without adjusting carbon mass and accounting for ash/grade[cite: 8].
+* **Complete combustion assumption:** This formula assumes 100% of carbon oxidizes to `CO2` (no `CO` or unburned hydrocarbons) and ignores upstream extraction/transport emissions unless explicitly included in the factor[cite: 8].
+
 
