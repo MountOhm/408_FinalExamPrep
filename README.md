@@ -607,3 +607,24 @@ A substation with 2 tranfomers that are 63 to 12kv rating, 2 incoming lines at 6
 * **Complete combustion assumption:** This formula assumes 100% of carbon oxidizes to `CO2` (no `CO` or unburned hydrocarbons) and ignores upstream extraction/transport emissions unless explicitly included in the factor[cite: 8].
 
 
+**Anchor:** `[COORD-TRIP-ORDER]` | **Scope:** Deciding whether a relay/breaker/recloser (`50/51`, `79`, `52`) or a fuse should trip first based on fault type, outage scope, and equipment cost.
+
+### Rule of Thumb (Selectivity / Coordination)
+* **First priority:** Clear the fault as close to the faulted zone as possible to minimize customer minutes interrupted (`CMI`).
+* **Margin check:** Keep a coordination time margin (typically `~0.1–0.4 s` depending on curve type, CT/relay timing, and fuse margin) so upstream devices don't race downstream devices.
+
+### When to Trip the Relay / Recloser (`52` / `79`) FIRST
+* **Temporary overhead feeder faults (Fuse Saving):** Tree branches, animals, wind slap, or lightning on lateral taps. A fast relay/recloser (`50/51` + `79`) opens and recloses to clear the arc without blowing the lateral fuse—saving a truck roll.
+* **Upstream bus, transformer, or main-feeder faults:** High-energy or multi-customer zones where a downstream lateral fuse is either too slow or not rated to interrupt the fault safely.
+* **Backup / breaker-failure events (`50BF`):** When a local breaker or fuse fails to clear, upstream relays must trip to protect conductors and transformers from thermal damage.
+
+### When to Blow the Fuse FIRST
+* **Permanent lateral faults (Fuse Blowing):** Sustained faults (downed wire, equipment failure, solid short). After a recloser's fast shot(s) fail, the lateral fuse should melt and isolate *only* that branch so the rest of the feeder stays energized.
+* **Low-cost, high-volume branch isolation:** Small service laterals or pole-top transformers where selective isolation matters more than avoiding a manual fuse replacement.
+* **Current-limiting protection:** Where peak let-through current (`I²t`) must be chopped quickly to protect sensitive equipment.
+
+### Gotchas & Exam Traps
+* **Fuse saving vs. DER / inverter generation:** Distributed generation can backfeed a fault or disrupt reclosing coordination, sometimes forcing utilities toward **fuse blowing** or modified reclose logic.
+* **Cold-load pickup & load growth:** Switching a feeder back in after an outage can temporarily pull high current; if the recloser's delayed curve sits too close to the fuse curve, nuisance blowing happens.
+* **Single-phase fuse on 3-phase loads:** Blowing one fuse can leave 3-phase motors single-phased unless coordinated with upstream 3-phase tripping.
+
