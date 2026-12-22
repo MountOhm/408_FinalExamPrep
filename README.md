@@ -628,3 +628,38 @@ A substation with 2 tranfomers that are 63 to 12kv rating, 2 incoming lines at 6
 * **Cold-load pickup & load growth:** Switching a feeder back in after an outage can temporarily pull high current; if the recloser's delayed curve sits too close to the fuse curve, nuisance blowing happens.
 * **Single-phase fuse on 3-phase loads:** Blowing one fuse can leave 3-phase motors single-phased unless coordinated with upstream 3-phase tripping.
 
+**Anchor:** `[DROOP-GOV]` | **Scope:** Generator governor droop control (frequency-power sharing), isochronous (`0%` droop) vs. droop (`R%`) operation, load-step steady-state math, and common exam scenarios.
+
+### Core Concept & Equations
+* **Droop percentage (`R%`):** How much frequency changes (as a `%` of nominal `f_0`) for a `100%` change in rated output (`P_rated`):
+  $$R_{\text{Hz/MW}} = \frac{(R/100) \cdot f_0}{P_{\text{rated}}}, \qquad \beta_i = \frac{1}{R_i} = \frac{\Delta P_i}{-\Delta f}\ \text{(MW/Hz)}$$
+* **Steady-state droop relation (with fixed load-setpoint / no AGC):**
+  $$\Delta P_i = -\beta_i\,\Delta f = -\frac{P_{\text{rated},i}}{(R_i/100)\,f_0}\,\Delta f$$
+* **System frequency response to a load step ($\Delta P_L = P_{L,\text{new}} - P_{L,\text{old}}$):**
+  $$\Delta f = \frac{-\Delta P_L}{\sum \beta_i + D_{\text{load}}} \quad (\text{typically } D_{\text{load}} = 0 \text{ unless a frequency-sensitive load constant is given})$$
+* **Isochronous (`0%` droop) rule:** An isochronous unit holds frequency constant at `f_0` (`Δf = 0` at steady state) and absorbs **100%** of any unscheduled load change—until it hits its MW limit.
+
+### How to Approach Any Droop Exam Scenario
+1. **Check for a `0%` droop (isochronous) unit first:** If one generator has `0%` droop and is not saturated, steady-state frequency returns to `f_0` (`Δf = 0`).
+2. **Compute `ΔP_i` for every droop unit:** If `Δf = 0`, droop units do **not** change output from their starting/setpoint values (`ΔP_i = 0`).
+3. **Assign the remainder to the isochronous unit (or solve `Δf` if all units have `R > 0`):** Enforce `∑ P_i = P_L,new` and check rating limits (`0 ≤ P_i ≤ P_rated,i`).
+4. **Watch for saturation / AGC:** If the `0%` droop unit hits `P_max`, it effectively loses frequency control and frequency sags until another action (AGC or droop sharing) restores balance.
+
+### Common Droop Scenarios (`Ctrl+F` by scenario)
+* **Scenario A — 1 Droop Unit + 1 Isochronous (`0%` droop) Unit (this problem):** `Δf = 0` at steady state, so the droop unit stays at its starting MW and the `0%` droop unit takes the full load step (subject to its MW cap).
+* **Scenario B — Two+ Droop Units (no `0%` unit):** Both units share `ΔP_L` in proportion to their slopes `β_i` (`P_rated,i / R_i`), and steady-state frequency drops (`Δf < 0`).
+* **Scenario C — Generator Trip / Outage:** Treat losing a generator as a positive net load increase (`+P_lost`) on the remaining online units; check whether remaining droop/isochronous capacity exceeds `P_L + P_lost`.
+* **Scenario D — Load-Setpoint Change (AGC / Raise-Lower):** Shifting a unit's no-load/reference curve moves its `P-f` line vertically, raising system frequency and shifting MW between units even for constant total load.
+* **Scenario E — Reactive Power / Voltage Droop (`Q-V`):** Same physical idea as `P-f` droop, except voltage (`V`) trades off with reactive power (`Q`)—and unlike system frequency, voltage is *local* across network impedances.
+
+### Worked Example — Isolated Bus Load Step (`G1` 5% Droop, `G2` 0% Droop)
+* **Given:** `f_0 = 60 Hz`, `P_L,old = 70 MW` → `P_L,new = 90 MW` (`ΔP_L = +20 MW`). `G1`: `50 MW`, `5%` droop, starts at `30 MW`. `G2`: `50 MW`, `0%` droop (controls `60 Hz`), starts at `40 MW`[cite: 9].
+* **Step 1 (Frequency):** Because `G2` is `0%` droop and has headroom (`90 - 30 = 60 MW > 50 MW`—**wait, check the cap!**):
+  * Unconstrained math gives **`f = 60.00 Hz`**, **`P_G1 = 30.00 MW`**, **`P_G2 = 60.00 MW`**.
+* **Step 2 (Capacity / Gotcha check):** `G2` is only rated at **`50 MW`**! So in reality it **cannot** supply `60 MW` at `60 Hz`—it saturates at `50 MW`, leaving a `10 MW` deficit that forces `G1` up (to `40 MW`) with a frequency drop:
+  * `G1` slope: `β_1 = 50 / (0.05 × 60) = 16.67 MW/Hz` → `Δf = -10 / 16.67 = -0.60 Hz` → **`f = 59.40 Hz`**, **`P_G1 = 40 MW`**, **`P_G2 = 50 MW`**.
+* **Exam tip:** Write **both** the textbook `0%`-droop answer (`60 Hz`, `30 MW` / `60 MW`) and the **rating-limit flag** (`G2` exceeds `50 MW`, so it saturates and `G1` picks up the extra `10 MW` at `59.4 Hz`).
+
+### Gotchas
+* **Parallel `0%` droop units fight:** Two generators set to `0%` droop on the same isolated bus will hunt/fight over frequency unless one is in droop mode or load-sharing controlled.
+* **Different MVA/MW bases:** Always convert `%` droop to `MW/Hz` (using each unit's own `P_rated`) before summing slopes.
